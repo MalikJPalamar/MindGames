@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindForge: The 12 Chambers of Logic</title>
+    <meta name="description" content="A comprehensive cognitive training game that develops logical reasoning and critical thinking skills through 12 specialized chambers of challenges.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/chambers.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+
+    <!-- Accessibility -->
+    <link rel="stylesheet" href="styles/accessibility.css">
+
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen" aria-live="polite">
+        <div class="loading-content">
+            <div class="forge-logo">⚡</div>
+            <h1>MindForge</h1>
+            <p>Initializing Chambers of Logic...</p>
+            <div class="loading-bar">
+                <div class="loading-progress" id="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="app" class="app" style="display: none;">
+        <!-- Header -->
+        <header class="header" role="banner">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="forge-logo">⚡</div>
+                    <h1 class="app-title">MindForge</h1>
+                    <span class="subtitle">The 12 Chambers of Logic</span>
+                </div>
+
+                <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                    <button id="chambers-btn" class="nav-btn active" aria-pressed="true">
+                        <span class="nav-icon">🏛️</span>
+                        <span>Chambers</span>
+                    </button>
+                    <button id="progress-btn" class="nav-btn" aria-pressed="false">
+                        <span class="nav-icon">📊</span>
+                        <span>Progress</span>
+                    </button>
+                    <button id="achievements-btn" class="nav-btn" aria-pressed="false">
+                        <span class="nav-icon">🏆</span>
+                        <span>Achievements</span>
+                    </button>
+                    <button id="settings-btn" class="nav-btn" aria-pressed="false">
+                        <span class="nav-icon">⚙️</span>
+                        <span>Settings</span>
+                    </button>
+                </nav>
+
+                <div class="user-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Level</span>
+                        <span id="user-level" class="stat-value">1</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">XP</span>
+                        <span id="user-xp" class="stat-value">0</span>
+                    </div>
+                    <div class="xp-bar">
+                        <div id="xp-progress" class="xp-progress"></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content" role="main">
+            <!-- Chambers View -->
+            <section id="chambers-view" class="view active" aria-labelledby="chambers-title">
+                <div class="view-header">
+                    <h2 id="chambers-title">The 12 Chambers of Logic</h2>
+                    <p class="view-description">Each chamber focuses on a different aspect of logical reasoning and critical thinking. Progress through each chamber to master the art of logic.</p>
+                </div>
+
+                <div class="chambers-grid" role="grid" aria-label="Logic chambers">
+                    <!-- Chambers will be dynamically generated here -->
+                </div>
+            </section>
+
+            <!-- Progress View -->
+            <section id="progress-view" class="view" aria-labelledby="progress-title">
+                <div class="view-header">
+                    <h2 id="progress-title">Your Progress</h2>
+                    <p class="view-description">Track your cognitive development and skill improvement over time.</p>
+                </div>
+
+                <div class="progress-content">
+                    <div class="progress-overview">
+                        <div class="progress-stats">
+                            <div class="progress-stat">
+                                <span class="progress-number" id="total-puzzles-solved">0</span>
+                                <span class="progress-label">Puzzles Solved</span>
+                            </div>
+                            <div class="progress-stat">
+                                <span class="progress-number" id="current-streak">0</span>
+                                <span class="progress-label">Current Streak</span>
+                            </div>
+                            <div class="progress-stat">
+                                <span class="progress-number" id="chambers-unlocked">1</span>
+                                <span class="progress-label">Chambers Unlocked</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-progress">
+                        <h3>Skill Development</h3>
+                        <div id="skill-charts" class="skill-charts">
+                            <!-- Skill progress charts will be generated here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Achievements View -->
+            <section id="achievements-view" class="view" aria-labelledby="achievements-title">
+                <div class="view-header">
+                    <h2 id="achievements-title">Achievements</h2>
+                    <p class="view-description">Celebrate your milestones and unlock rewards as you progress through your logical journey.</p>
+                </div>
+
+                <div class="achievements-content">
+                    <div class="achievement-categories">
+                        <button class="category-btn active" data-category="all">All</button>
+                        <button class="category-btn" data-category="chambers">Chambers</button>
+                        <button class="category-btn" data-category="skills">Skills</button>
+                        <button class="category-btn" data-category="milestones">Milestones</button>
+                    </div>
+
+                    <div id="achievements-grid" class="achievements-grid">
+                        <!-- Achievements will be dynamically generated here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings View -->
+            <section id="settings-view" class="view" aria-labelledby="settings-title">
+                <div class="view-header">
+                    <h2 id="settings-title">Settings</h2>
+                    <p class="view-description">Customize your MindForge experience and accessibility preferences.</p>
+                </div>
+
+                <div class="settings-content">
+                    <div class="settings-group">
+                        <h3>Accessibility</h3>
+                        <div class="setting-item">
+                            <label for="high-contrast">High Contrast Mode</label>
+                            <input type="checkbox" id="high-contrast" class="setting-toggle">
+                        </div>
+                        <div class="setting-item">
+                            <label for="font-size">Font Size</label>
+                            <select id="font-size" class="setting-select">
+                                <option value="small">Small</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="large">Large</option>
+                                <option value="extra-large">Extra Large</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label for="reduce-motion">Reduce Motion</label>
+                            <input type="checkbox" id="reduce-motion" class="setting-toggle">
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Gameplay</h3>
+                        <div class="setting-item">
+                            <label for="difficulty-mode">Difficulty Mode</label>
+                            <select id="difficulty-mode" class="setting-select">
+                                <option value="adaptive">Adaptive</option>
+                                <option value="easy">Easy</option>
+                                <option value="normal" selected>Normal</option>
+                                <option value="hard">Hard</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label for="auto-hints">Auto-show hints after time</label>
+                            <input type="checkbox" id="auto-hints" class="setting-toggle">
+                        </div>
+                        <div class="setting-item">
+                            <label for="sound-effects">Sound Effects</label>
+                            <input type="checkbox" id="sound-effects" class="setting-toggle" checked>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Data</h3>
+                        <div class="setting-item">
+                            <button id="export-data" class="setting-btn">Export Progress Data</button>
+                            <p class="setting-description">Download your progress and achievements</p>
+                        </div>
+                        <div class="setting-item">
+                            <button id="reset-data" class="setting-btn danger">Reset All Data</button>
+                            <p class="setting-description">Clear all progress and start fresh</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Puzzle Modal -->
+        <div id="puzzle-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="puzzle-title" style="display: none;">
+            <div class="modal-backdrop" aria-hidden="true"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="puzzle-title" class="puzzle-title">Puzzle Title</h3>
+                    <button id="close-puzzle" class="close-btn" aria-label="Close puzzle">×</button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="puzzle-info">
+                        <div class="puzzle-meta">
+                            <span id="puzzle-difficulty" class="difficulty-badge">Medium</span>
+                            <span id="puzzle-type" class="type-badge">Pattern Recognition</span>
+                        </div>
+                        <div class="puzzle-stats">
+                            <span id="puzzle-attempts">Attempts: 0</span>
+                            <span id="puzzle-best-time">Best: --:--</span>
+                        </div>
+                    </div>
+
+                    <div id="puzzle-content" class="puzzle-content">
+                        <!-- Puzzle content will be dynamically generated here -->
+                    </div>
+
+                    <div class="puzzle-controls">
+                        <div class="hint-section">
+                            <button id="hint-btn" class="hint-btn" aria-describedby="hint-text">
+                                <span class="hint-icon">💡</span>
+                                <span>Hint (<span id="hints-remaining">3</span> left)</span>
+                            </button>
+                            <div id="hint-text" class="hint-text" role="status" aria-live="polite"></div>
+                        </div>
+
+                        <div class="answer-section">
+                            <div id="answer-input" class="answer-input">
+                                <!-- Answer input will be dynamically generated based on puzzle type -->
+                            </div>
+                            <button id="submit-answer" class="submit-btn" disabled>Submit Answer</button>
+                        </div>
+                    </div>
+
+                    <div id="feedback" class="feedback" role="status" aria-live="assertive"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/gameState.js"></script>
+    <script src="js/puzzles/patternRecognition.js"></script>
+    <script src="js/puzzles/logicalSequences.js"></script>
+    <script src="js/puzzles/spatialReasoning.js"></script>
+    <script src="js/puzzles/deductiveReasoning.js"></script>
+    <script src="js/puzzleEngine.js"></script>
+    <script src="js/gamification.js"></script>
+    <script src="js/accessibility.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/main.js"></script>
+
+    <!-- Service Worker for offline capability -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(registration => console.log('SW registered: ', registration))
+                    .catch(registrationError => console.log('SW registration failed: ', registrationError));
+            });
+        }
+    </script>
+</body>
+</html>
